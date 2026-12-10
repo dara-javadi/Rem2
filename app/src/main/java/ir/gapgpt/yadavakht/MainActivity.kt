@@ -97,7 +97,9 @@ class MainActivity : Activity() {
 
     private fun addTask() {
         val box=LinearLayout(this).apply { orientation=1; setPadding(18,8,18,0) }
-        val title=EditText(this).apply { hint="عنوان کار"; singleLine=true }; box.addView(title)
+      
+        val title=EditText(this).apply { hint="عنوان کار"; isSingleLine=true }; box.addView(title)
+
         val category=Spinner(this).apply { adapter=adapter(listOf("شخصی","درس","کار","سلامتی","متفرقه")) }; box.addView(label("دسته‌بندی")); box.addView(category)
         val priority=Spinner(this).apply { adapter=adapter(listOf("معمولی","مهم","فوری")) }; box.addView(label("اولویت")); box.addView(priority)
         val repeat=Spinner(this).apply { adapter=adapter(listOf("بدون تکرار","روزانه","هفتگی","ماهانه")) }; box.addView(label("تکرار")); box.addView(repeat)
